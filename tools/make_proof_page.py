@@ -17,6 +17,7 @@ la release (MANIFEST.json embarque + video).
 import hashlib
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,9 +121,9 @@ VIDEO_BLOCK = """  <h2>Video · Vidéo (network demo · démo Réseau)</h2>
       <tr><th>DATE</th><td>{date}</td></tr>
       <tr><th>SHA-256</th><td class="mono">{sha256}</td></tr>
       <tr><th>BYTES · OCTETS</th><td>{bytes}</td></tr>
-      <tr><th>DOWNLOAD · TÉLÉCHARGER</th><td><a href="{url}">{name}</a> (GitHub release asset, release v{version})</td></tr>
+      <tr><th>DOWNLOAD · TÉLÉCHARGER</th><td><a href="{url}">{name}</a> (GitHub release asset, release {release})</td></tr>
     </table>
-    <p style="margin-top:10px;font-size:15px">What it shows · Ce qu'elle montre : public RPC ping <b>green (249 ms)</b> → fake endpoint <span class="mono">rpc-inexistant-punch.example</span> rejected with the <b>real error</b> (UnknownHostException) → back to the public RPC, <b>green again (254 ms)</b>, Version {version} visible on the same screen. — <span lang="fr">ping public vert → endpoint bidon rejeté avec la vraie erreur → retour public, re-ping vert, Version {version} visible au même écran.</span></p>
+    <p style="margin-top:10px;font-size:15px">What it shows · Ce qu'elle montre : public RPC ping <b>green (249 ms)</b> → fake endpoint <span class="mono">rpc-inexistant-punch.example</span> rejected with the <b>real error</b> (UnknownHostException) → back to the public RPC, <b>green again (254 ms)</b>, Version {release_version} visible on the same screen. — <span lang="fr">ping public vert → endpoint bidon rejeté avec la vraie erreur → retour public, re-ping vert, Version {release_version} visible au même écran.</span></p>
   </div>
 """
 
@@ -150,13 +151,20 @@ def build(manifest):
             % (esc(name), esc(name), esc(meta.get("sha256", "?")), esc(meta.get("bytes", "?")))
         )
     video = manifest.get("video") or {}
+    # La video est hebergee par la release citee dans son URL
+    # (…/releases/download/<tag>/<fichier>) : c'est CE tag qu'il faut afficher,
+    # pas la version de l'app — sinon la page annonce une release qui ne
+    # contient pas l'asset (v1.6.9 presente comme « release v1.7.1 »).
+    match = re.search(r"/releases/download/([^/]+)/", str(video.get("url", "")))
+    release_tag = match.group(1) if match else "v" + str(manifest.get("version", "?"))
     video_block = VIDEO_BLOCK.format(
         name=esc(video.get("name", "?")),
         date=esc(video.get("date", "?")),
         sha256=esc(video.get("sha256", "?")),
         bytes=esc(video.get("bytes", "?")),
         url=esc(video.get("url", "#")),
-        version=esc(manifest.get("version", "?")),
+        release=esc(release_tag),
+        release_version=esc(release_tag[1:] if release_tag.startswith("v") else release_tag),
     ) if video else "  <!-- no video block in MANIFEST -->\n"
     return PAGE.format(
         version=esc(manifest.get("version", "?")),
