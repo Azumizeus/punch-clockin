@@ -54,6 +54,17 @@
   .vidrow{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0}
   .vidrow>div{flex:1;min-width:280px}
   .vidrow p{color:var(--dim);font-size:13px;margin-top:6px}
+  .donutrow{display:flex;gap:34px;flex-wrap:wrap;align-items:center;margin:22px 0}
+  .donutrow svg{flex:0 0 auto}
+  .legend{display:flex;flex-direction:column;gap:10px;min-width:180px}
+  .legend div{display:flex;align-items:center;gap:10px;font-size:15px}
+  .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .receipt{background:var(--fg);color:#1a1610;border-radius:10px;padding:20px 22px;min-width:240px;flex:1;font-family:ui-monospace,'Cascadia Mono',monospace;font-size:13.5px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .receipt h4{font-family:Georgia,serif;font-size:17px;margin-bottom:2px}
+  .receipt small{color:#6b6040}
+  .receipt hr{border:none;border-top:1px dashed #6b604055;margin:10px 0}
+  .receipt .r{display:flex;justify-content:space-between;padding:2px 0}
+  .receipt .tg{text-align:center;font-style:italic;color:#6b6040;margin-top:8px}
 </style>
 </head>
 <body>
@@ -77,6 +88,36 @@
     <div><b>3</b><small>to SKR holders · aux détenteurs de SKR</small></div>
     <div><b>5</b><small>to the protocol · au protocole</small></div>
   </div>
+
+  <h2>The rule, on every receipt · La règle, sur chaque reçu</h2>
+  <div class="donutrow">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="60" fill="none" stroke="#2a2416" stroke-width="20"/>
+      <circle cx="80" cy="80" r="60" fill="none" stroke="#d4af37" stroke-width="20" stroke-dasharray="346.83 376.99" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+      <circle cx="80" cy="80" r="60" fill="none" stroke="#8a7a56" stroke-width="20" stroke-dasharray="11.31 376.99" stroke-dashoffset="-346.83" transform="rotate(-90 80 80)"/>
+      <circle cx="80" cy="80" r="60" fill="none" stroke="#b5451f" stroke-width="20" stroke-dasharray="18.85 376.99" stroke-dashoffset="-358.14" transform="rotate(-90 80 80)"/>
+      <text x="80" y="88" text-anchor="middle" fill="#f4ecd8" font-size="26" font-weight="bold" font-family="Georgia,serif">92%</text>
+    </svg>
+    <div class="legend">
+      <div><i style="background:#d4af37"></i><b>92%</b>&nbsp;to whoever shows up · à la personne qui se présente</div>
+      <div><i style="background:#8a7a56"></i><b>3%</b>&nbsp;to SKR holders · aux détenteurs de SKR</div>
+      <div><i style="background:#b5451f"></i><b>5%</b>&nbsp;to the app · à l'app</div>
+    </div>
+    <div class="receipt">
+      <h4>PUNCH : Clock'in</h4>
+      <small>Punch receipt · example · Reçu de pointage · exemple</small>
+      <hr>
+      <div class="r"><span>Network · Réseau</span><b>devnet</b></div>
+      <div class="r"><span>Signature</span><b>••••••••</b></div>
+      <hr>
+      <div class="r"><span>Person present · Personne présente</span><b>92%</b></div>
+      <div class="r"><span>SKR holders · Détenteurs SKR</span><b>3%</b></div>
+      <div class="r"><span>App</span><b>5%</b></div>
+      <hr>
+      <div class="tg">You show up. You get paid. · Tu te présentes. Tu es payé.</div>
+    </div>
+  </div>
+  <p style="color:var(--dim);font-size:15px;margin-bottom:10px">In PUNCH: no hidden fees, no points pretending to be money. Every receipt prints the rule. <span class="fr">FR — Dans PUNCH : pas de frais caché, pas de points qui font semblant d'être de l'argent. Chaque reçu imprime la règle.</span></p>
 
   <h2>Screenshots · Captures d'écran</h2>
   <div class="gal">
