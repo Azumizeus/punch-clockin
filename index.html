@@ -46,6 +46,14 @@
   .dl small{display:block;color:var(--dim);font-size:13px}
   .dl a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);white-space:nowrap}
   footer{margin-top:44px;color:var(--dim);font-size:13px;text-align:center;font-style:italic}
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+  .gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .gal img{display:block;width:100%;height:auto}
+  .gal figcaption{padding:10px 12px;color:var(--dim);font-size:13px}
+  video{display:block;width:100%;max-width:820px;border-radius:10px;border:1px solid var(--line);background:#000}
+  .vidrow{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0}
+  .vidrow>div{flex:1;min-width:280px}
+  .vidrow p{color:var(--dim);font-size:13px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -68,6 +76,27 @@
     <div><b>92</b><small>to whoever shows up · à la personne qui se présente</small></div>
     <div><b>3</b><small>to SKR holders · aux détenteurs de SKR</small></div>
     <div><b>5</b><small>to the protocol · au protocole</small></div>
+  </div>
+
+  <h2>Screenshots · Captures d'écran</h2>
+  <div class="gal">
+    <figure><img src="store/screenshot-punch.png" alt="PUNCH — écran de pointage" loading="lazy"><figcaption>Clock in</figcaption></figure>
+    <figure><img src="store/screenshot-wallet.png" alt="PUNCH — connexion Seed Vault" loading="lazy"><figcaption>Seed Vault</figcaption></figure>
+    <figure><img src="store/screenshot-globe.png" alt="PUNCH — globe des Seekers" loading="lazy"><figcaption>Globe</figcaption></figure>
+    <figure><img src="store/screenshot-board.png" alt="PUNCH — missions" loading="lazy"><figcaption>Missions</figcaption></figure>
+    <figure><img src="store/screenshot-split.png" alt="PUNCH — reçu 92/3/5" loading="lazy"><figcaption>Reçu 92/3/5</figcaption></figure>
+  </div>
+
+  <h2>Demo video · Vidéo de démo</h2>
+  <div class="vidrow">
+    <div>
+      <video controls preload="none" poster="banner.png"><source src="https://github.com/Azumizeus/punch-clockin/releases/download/v1.7.0/punch-clockin-demo-fr.mp4" type="video/mp4"></video>
+      <p>FR — Seed Vault connect, vrai pointage, reçu 92/3/5, test RPC, trésor sur l'explorer.</p>
+    </div>
+    <div>
+      <video controls preload="none" poster="banner.png"><source src="https://github.com/Azumizeus/punch-clockin/releases/download/v1.7.0/punch-clockin-demo-en.mp4" type="video/mp4"></video>
+      <p>EN — Seed Vault connect, real punch-in, 92/3/5 receipt, RPC test, treasury on explorer.</p>
+    </div>
   </div>
 
   <h2>Judges — start here · Juges — commencez ici</h2>
