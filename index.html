@@ -65,6 +65,12 @@
   .receipt hr{border:none;border-top:1px dashed #6b604055;margin:10px 0}
   .receipt .r{display:flex;justify-content:space-between;padding:2px 0}
   .receipt .tg{text-align:center;font-style:italic;color:#6b6040;margin-top:8px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
+  .grid3 .card{margin:0;display:flex;flex-direction:column}
+  .grid3 .card .tag{align-self:flex-start;margin-bottom:12px}
+  .grid3 .card h3{font-size:17px;margin-bottom:8px}
+  .card.done{border-color:#4caf7d99}
+  .card.done .tag{color:#4caf7d;border-color:#4caf7d55}
 </style>
 </head>
 <body>
@@ -165,51 +171,64 @@
   </div>
 
   <h2>Why it's real · Pourquoi c'est réel</h2>
-  <div class="card">
-    <h3>The phone signs, the explorer proves · Le téléphone signe, l'explorer prouve</h3>
-    <p>Every punch-in, swap, stake or hello is a real devnet transaction signed in the Seed Vault — visible on <span class="mono">explorer.solana.com</span> (cluster=devnet, treasury <span class="mono">FUiCbnDhEEJtz9Zcj66hGB54iGMGeyjRKD7CsTwpihJn</span>). <span class="fr">FR — Chaque pointage, échange, staking ou bonjour passe par une vraie transaction devnet signée dans le Seed Vault.</span></p>
-  </div>
-  <div class="card">
-    <h3>Failure is honest · L'échec est honnête</h3>
-    <p>Offline, saturated RPC, refused signature: the app shows the exact reason and nothing moves. The explorer proves nothing happened. <span class="fr">FR — Hors ligne, RPC saturé, signature refusée : l'app affiche la raison exacte et rien ne bouge. L'explorer prouve que rien n'a eu lieu.</span></p>
-  </div>
-  <div class="card">
-    <h3>The economy is alive · L'économie est vivante</h3>
-    <p>Staking SKR grants a rank (Silver 1,000 · Gold 5,000 · Guardian 25,000) that unlocks better-paid jobs. Fees fund the protocol and SKR buy-backs. <span class="fr">FR — Staker du SKR donne un rang qui ouvre les missions mieux payées. Les frais financent le protocole et le rachat de SKR.</span></p>
+  <div class="grid3">
+    <div class="card">
+      <h3>The phone signs, the explorer proves · Le téléphone signe, l'explorer prouve</h3>
+      <p>Every punch-in, swap, stake or hello is a real devnet transaction signed in the Seed Vault — visible on <span class="mono">explorer.solana.com</span> (cluster=devnet, treasury <span class="mono">FUiCbnDhEEJtz9Zcj66hGB54iGMGeyjRKD7CsTwpihJn</span>). <span class="fr">FR — Chaque pointage, échange, staking ou bonjour passe par une vraie transaction devnet signée dans le Seed Vault.</span></p>
+    </div>
+    <div class="card">
+      <h3>Failure is honest · L'échec est honnête</h3>
+      <p>Offline, saturated RPC, refused signature: the app shows the exact reason and nothing moves. The explorer proves nothing happened. <span class="fr">FR — Hors ligne, RPC saturé, signature refusée : l'app affiche la raison exacte et rien ne bouge. L'explorer prouve que rien n'a eu lieu.</span></p>
+    </div>
+    <div class="card">
+      <h3>The economy is alive · L'économie est vivante</h3>
+      <p>Staking SKR grants a rank (Silver 1,000 · Gold 5,000 · Guardian 25,000) that unlocks better-paid jobs. Fees fund the protocol and SKR buy-backs. <span class="fr">FR — Staker du SKR donne un rang qui ouvre les missions mieux payées. Les frais financent le protocole et le rachat de SKR.</span></p>
+    </div>
   </div>
 
   <h2>Try PUNCH · Essayer PUNCH</h2>
-  <div class="card">
-    <h3>Step 01 · Install the signed APK · Étape 01 · Installer l'APK signé</h3>
-    <p>On a Seeker or an Android device with a Mobile Wallet Adapter-compatible wallet (Phantom, Solflare), set to devnet. <span class="fr">FR — Sur un Seeker ou un appareil Android avec un wallet compatible Mobile Wallet Adapter (Phantom, Solflare), réglé sur devnet.</span></p>
-  </div>
-  <div class="card">
-    <h3>Step 02 · Follow the guide · Étape 02 · Suivre le guide</h3>
-    <p>A step-by-step walkthrough of every flow in the app, and the full project pitch for the hackathon jury. <span class="fr">FR — Un pas-à-pas pour tester chaque flux de l'app, et le pitch complet du projet pour le jury du hackathon.</span></p>
-  </div>
-  <div class="card">
-    <h3>Step 03 · Verify on-chain · Étape 03 · Vérifier on-chain</h3>
-    <p>Receipt signatures are visible on the Solana explorer. Nothing is simulated. <span class="fr">FR — Les signatures de reçu sont visibles sur l'explorer Solana. Rien n'est simulé.</span></p>
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">STEP 01 · ÉTAPE 01</span>
+      <h3>Install the signed APK · Installer l'APK signé</h3>
+      <p>On a Seeker or an Android device with a Mobile Wallet Adapter-compatible wallet (Phantom, Solflare), set to devnet. <span class="fr">FR — Sur un Seeker ou un appareil Android avec un wallet compatible Mobile Wallet Adapter (Phantom, Solflare), réglé sur devnet.</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">STEP 02 · ÉTAPE 02</span>
+      <h3>Follow the guide · Suivre le guide</h3>
+      <p>A step-by-step walkthrough of every flow in the app, and the full project pitch for the hackathon jury. <span class="fr">FR — Un pas-à-pas pour tester chaque flux de l'app, et le pitch complet du projet pour le jury du hackathon.</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">STEP 03 · ÉTAPE 03</span>
+      <h3>Verify on-chain · Vérifier on-chain</h3>
+      <p>Receipt signatures are visible on the Solana explorer. Nothing is simulated. <span class="fr">FR — Les signatures de reçu sont visibles sur l'explorer Solana. Rien n'est simulé.</span></p>
+    </div>
   </div>
 
   <h2>Roadmap · Feuille de route</h2>
-  <div class="card">
-    <h3><span class="mono">Phase 0 · Done · Fait</span> — CLOCK IN hackathon</h3>
-    <p>Native Expo / React Native app, real economy on devnet, verifiable receipts, signed APK validated on a real Seeker. <span class="fr">FR — App native Expo / React Native, économie réelle sur devnet, reçus vérifiables, APK signé validé sur un Seeker réel.</span></p>
+  <div class="grid3">
+    <div class="card done">
+      <span class="tag">PHASE 0 · DONE · FAIT</span>
+      <h3>CLOCK IN hackathon</h3>
+      <p>Native Expo / React Native app, real economy on devnet, verifiable receipts, signed APK validated on a real Seeker. <span class="fr">FR — App native Expo / React Native, économie réelle sur devnet, reçus vérifiables, APK signé validé sur un Seeker réel.</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">PHASE 1 · APRÈS LE HACKATHON</span>
+      <h3>On-chain foundations · Fondations on-chain</h3>
+      <p>Anchor staking program, a server for the treasury, real gigs located at country level, reputation. <span class="fr">FR — Programme Anchor de staking, serveur pour le trésor, vraies missions géolocalisées au niveau du pays, réputation.</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">PHASE 2 · MAINNET</span>
+      <h3>Real value · Vraie valeur</h3>
+      <p>Official SKR mint, standard USDC and USDT, audited staking before any real deposit. <span class="fr">FR — Mint SKR officiel, USDC et USDT standard, staking audité avant tout dépôt réel.</span></p>
+    </div>
+    <div class="card">
+      <span class="tag">PHASE 3 · ÉCOSYSTÈME</span>
+      <h3>The other products · Les autres produits</h3>
+      <p>Zeus Protocol, Aegis OmniSec, SOLSCAN OS and BuildPact arrive one by one, when they are ready. <span class="fr">FR — Zeus Protocol, Aegis OmniSec, SOLSCAN OS et BuildPact arrivent un par un, quand ils sont prêts.</span></p>
+    </div>
   </div>
-  <div class="card">
-    <h3><span class="mono">Phase 1 · After the hackathon · Après le hackathon</span> — On-chain foundations</h3>
-    <p>Anchor staking program, a server for the treasury, real gigs located at country level, reputation. <span class="fr">FR — Programme Anchor de staking, serveur pour le trésor, vraies missions géolocalisées au niveau du pays, réputation.</span></p>
-  </div>
-  <div class="card">
-    <h3><span class="mono">Phase 2 · Mainnet</span> — Real value</h3>
-    <p>Official SKR mint, standard USDC and USDT, audited staking before any real deposit. <span class="fr">FR — Mint SKR officiel, USDC et USDT standard, staking audité avant tout dépôt réel.</span></p>
-  </div>
-  <div class="card">
-    <h3><span class="mono">Phase 3 · Ecosystem · Écosystème</span> — The other products</h3>
-    <p>Zeus Protocol, Aegis OmniSec, SOLSCAN OS and BuildPact arrive one by one, when they are ready. <span class="fr">FR — Zeus Protocol, Aegis OmniSec, SOLSCAN OS et BuildPact arrivent un par un, quand ils sont prêts.</span></p>
-  </div>
-  <div class="card">
+  <div class="card" style="margin-top:16px">
     <h3>Protected position · Position protégée</h3>
     <p>No precise geolocation is ever stored, only the country. <span class="fr">FR — Aucune géolocalisation précise n'est stockée, seulement le pays.</span></p>
   </div>
